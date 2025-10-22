@@ -1,0 +1,29 @@
+main
+{
+    padding: 10vh 0;
+}
+#container
+{
+    display: flex;
+    flex-direction: column;
+    gap: 2rem!important;
+}
+.delete_but
+{
+    border: none;
+    background: none;
+}
+.inlne
+{
+    display: flex;
+}
+.icon
+{
+    font-size: 22px;
+    display: inline-block;
+}
+.ilosc_odp
+{
+    color: #c00;
+    font-weight: 400;
+}

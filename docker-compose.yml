@@ -1,0 +1,33 @@
+
+services:
+  php:
+    build:
+      dockerfile: Dockerfile/php
+    volumes:
+      - type: bind
+        source: ./src/
+        target: /var/www/html/
+    networks:
+      - web_forum
+    ports:
+      - 80:80
+  
+  db:
+    image: mariadb:11.3
+    restart: always
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: forum
+    volumes:
+      - db_forum:/var/lib/mysql
+      - ./database/run.sql:/docker-entrypoint-initdb.d/dump.sql
+    networks:
+      - web_forum
+    ports:
+      - 3306:3306
+
+volumes:
+  db_forum:
+
+networks:
+  web_forum:

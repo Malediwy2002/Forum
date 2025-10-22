@@ -1,0 +1,244 @@
+:root {
+    --gap: 4vw;
+    --half-gap: calc(var(--gap) / 2);
+}
+.nav .icon-user
+{
+    font-size: 16px;
+}
+
+#top_but {
+    position: fixed; /* Przypięcie do okna przeglądarki */
+    bottom: 0; /* Odległość od dołu */
+    right: 0; /* Odległość od prawej krawędzi */
+    margin: 20px; /* Margines dla estetyki */
+    display: none; /* Domyślnie ukryj przycisk */
+    z-index: 1000; /* Upewnij się, że przycisk jest nad innymi elementami */
+}
+
+#scroll-to-latest {
+    background-color: #007bff; /* Kolor tła */
+    color: white; /* Kolor tekstu */
+    border: none; /* Bez obramowania */
+    padding: 8px 10px; /* Wewnętrzne odstępy */
+    border-radius: 50%; /* Zaokrąglenie */
+    cursor: pointer; /* Kursor zmienia się na wskaźnik */
+}
+
+#scroll-to-latest::before
+{
+    content: "";
+    position: absolute;
+    width: 100%;
+   height: 100%;
+   top: 0;
+   left: 0;
+}
+
+.nav {
+    width: 100%;
+    height: 6vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4px 50px;
+    font-size: 11px;
+    position: fixed; 
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    border-bottom: 0.5px solid #c8c8c8;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+#li_serch:hover
+{
+    cursor: pointer;
+}
+
+
+/* Lewa sekcja */
+.nav > .header_section:first-child {
+    position: absolute;
+    left: 50px; /* Dostosuj według potrzeb */
+    width: 35%;
+    display: flex;
+    align-items: center;
+}
+
+/* Środkowa sekcja */
+.nav > .header_section:nth-child(2) {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+}
+
+/* Prawa sekcja */
+.nav > .header_section.right {
+    position: absolute;
+    right: 50px; /* Dostosuj według potrzeb */
+    width: 15%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Stylizacja listy w sekcjach nagłówka */
+.header_section ul {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: var(--gap);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.header_section ul li {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    color: #363535;
+    font-weight: 300;
+    position: relative;
+}
+
+/* Separator między elementami listy */
+.header_section ul li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -20px;
+    bottom: 0;
+    width: 1px;
+    margin: 18px 0;
+    background-color: rgb(188, 183, 183);
+}
+
+/* Stylizacja menu */
+.menu {
+    display: none;
+    position: absolute;
+    width: 60vmin;
+    height: 6vh;
+    top: 100%;
+    left: 35%; /* Dostosuj, aby menu było względem środkowej sekcji */
+    z-index: 999;
+    padding: 2vh 2vw;}
+
+.menu::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 1;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle, rgba(226, 226, 226, 0.6), rgba(239, 239, 239, 0.6));
+    filter: blur(14);
+    z-index: -1;
+}
+
+.menu ul {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: var(--gap);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.menu ul li {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    color: #363535;
+    font-weight: 300;
+    position: relative;
+}
+
+.menu ul li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -20px;
+    bottom: 0;
+    width: 1px;
+    margin: 18px 0;
+    background-color: rgb(188, 183, 183);
+}
+
+.menu ul li:hover {
+    cursor: pointer;
+}
+
+.menu ul li:visited
+{
+    color: #000;
+    text-decoration: none;
+}
+
+.header_section:nth-child(2):hover + .menu,
+.menu:hover  {
+    display: flex;
+}
+
+/* Stylizacja przycisków nawigacji */
+.nav_but {
+    text-decoration: none;
+    color: #000;
+}
+
+/* Stylizacja logo */
+.logo::after {
+    content: "";
+    display: inline-block;
+    width: 28px;
+    height: 50px;
+    background-image: url('img/logo.PNG');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 1.8em;
+}
+
+/* Stylizacja elementów w prawej sekcji */
+.right > * {
+    display: flex;
+    text-align: center;
+    align-items: center;
+    padding: 0 8px;
+}
+
+/* Stylizacja przycisku wylogowania */
+.but_logout {
+    text-decoration: none;
+    text-align: center;
+    display: inline-block;
+    color: #fff;
+    font-size: 12px;
+    padding: 6px;
+    border-radius: 8px;
+    margin-top: 0px;
+    background: linear-gradient(to right bottom, rgb(6, 100, 239), rgb(4, 92, 224));
+    box-shadow: 0px 0px 17px rgba(32, 32, 32, 0.6);
+}
+
+/* Efekt dla przyklejonego nagłówka */
+.nav_sticky {
+    border-bottom: 0.5px solid #a6a6a6;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+/* Upewnienie się, że wszystkie elementy używają box-sizing dla poprawnych obliczeń szerokości */
+.menu, .header_section ul li {
+    box-sizing: border-box;
+}

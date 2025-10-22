@@ -1,0 +1,282 @@
+#container
+{
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#top_but {
+    position: fixed; /* Przypięcie do okna przeglądarki */
+    bottom: 0; /* Odległość od dołu */
+    right: 0; /* Odległość od prawej krawędzi */
+    margin: 20px; /* Margines dla estetyki */
+    display: none; /* Domyślnie ukryj przycisk */
+    z-index: 1000; /* Upewnij się, że przycisk jest nad innymi elementami */
+}
+
+#scroll-to-latest {
+    background-color: #007bff; /* Kolor tła */
+    color: white; /* Kolor tekstu */
+    border: none; /* Bez obramowania */
+    padding: 8px 10px; /* Wewnętrzne odstępy */
+    border-radius: 50%; /* Zaokrąglenie */
+    cursor: pointer; /* Kursor zmienia się na wskaźnik */
+}
+#scroll-to-latest::before
+{
+    content: "";
+    position: absolute;
+    width: 100%;
+   height: 100%;
+   top: 0;
+   left: 0;
+
+}
+
+.content
+{
+    width: 100%;
+    min-height: 70vh;
+    border-bottom: 1.5px solid #7c7777;
+    margin: 0;
+}
+.content h3
+{
+    font-size: 40px;
+    margin-bottom: 2vh;
+}
+.content p
+{
+    font-size: 26px;
+    font-weight: 400;
+}
+
+#intr
+{
+    height: 120vh;
+    background-image: url("img/bc3.PNG");
+    background-size:contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+}
+#intr::before
+{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 130%;
+    /*background: radial-gradient(circle at center, #f6f6f6, #dfdddd, #d1d1d1, #d8d6d6, #cdcbcb);*/
+    background: radial-gradient(ellipse at top, #fefefe, transparent),
+            radial-gradient(ellipse at bottom, #eee, transparent);
+    z-index: -1;
+}
+#intr_lew
+{
+    width: 50%; 
+    text-align: center;
+}
+.gradient_text h3
+{
+    background: linear-gradient(90deg, #f9ff56, #3d9040, #419d0b, #e6ef35);/*#ebe1b,#3d9040,#419d0b,#e6ef35*/
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+#drugi
+{
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    flex-direction: row-reverse;
+    opacity: 30px;
+    position: relative;
+}
+#drugi::before
+{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-image: url("img/MateGreen.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(4px);
+}
+
+#drugi_pr
+{
+    padding: 0 8vw;
+    text-align: center;
+}
+#drugi_pr p
+{
+    background: linear-gradient(to right bottom, #ccc, #dedede);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+#drugi_pr h3
+{
+    background: radial-gradient(#751fca, #440c84);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+#trzeci
+{
+    width: 100%;
+    height: 90vh;
+    display: grid;
+    grid-template-rows: 40% 20% auto;
+    grid-template-columns: repeat(auto-fit, 100%);
+    justify-content: center;
+    align-items: center;
+    position: relative;
+
+
+}
+#trzeci::before
+{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('../img/tak.JPG') center/cover no-repeat;
+    filter: blur(10px);
+    z-index: -1;
+}
+#trzeci h3,
+#czw h3
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 48;
+}
+
+#myList
+{
+    
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+    grid-template-rows: repeat(auto-fit, 1fr);
+    row-gap: 5rem;
+    column-gap: 1rem;
+    justify-content: center;
+    list-style-type: none;
+    opacity: 0;
+    transform: translateY(100%);  
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    background: radial-gradient(rgb(115, 118, 22), rgb(13, 86, 24));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+#myList *
+{
+    display: flex;
+    justify-content: center;
+    margin: 0%;
+    box-sizing: border-box;
+    text-align: center;
+    font-size: 33px;
+    font-weight: 700;
+}
+
+
+#myList.visible {
+    animation: slideUp 0.8s ease-out forwards;  /* Zastosowanie animacji */
+  }
+
+  @keyframes slideUp {
+    from {
+      transform: translateY(100%);  /* Rozpoczynamy poniżej ekranu */
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);  /* Kończymy na swoim miejscu */
+      opacity: 1;
+    }
+  }
+
+  #czw
+  {
+    position: relative;
+    display: grid;
+    grid-template-rows: 64% auto;
+    padding: 0 4vw;
+  }
+
+  #czw::before
+  {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 100%;
+    background: url('../img/pole.JPG') center/cover no-repeat;
+    filter: blur(1.5px);
+    z-index: -1;
+  }
+
+  #czw ul
+{
+    display: flex;
+    justify-content: space-evenly;
+    font-size: 43px;
+    font-weight: 800;
+    list-style: none;
+    background: linear-gradient(#0f5303, #7ba210);
+    background-clip: text;
+    color: transparent;
+}
+
+
+@media (max-width: 800px) { /* Dostosowanie dla ekranów o szerokości max 768px */
+   
+   #trzeci
+   {
+    display: grid;
+    grid-template-rows: repeat(auto-fit);
+    gap: 4rem;
+    height: 100vh;
+   }
+
+   #czw {
+    padding: 0 2vw; /* Zmniejszenie paddingu */
+    overflow: hidden;
+}
+
+#czw h3 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 3rem;
+    font-size: 36px; 
+    margin: 20px 0; 
+}
+
+#czw ul {
+    flex-direction: column; /* Ustawienie elementów w kolumnie na małych ekranach */
+    align-items: center; /* Wyśrodkowanie elementów */
+}
+
+#czw ul li {
+    font-size: 20px; /* Zmniejszenie rozmiaru tekstu w liście */
+    margin: 5px 0; /* Mniejsze odstępy między elementami listy */
+}
+}
+
